@@ -1,0 +1,51 @@
+.toggle {
+    position: fixed;
+    top: 24px;
+    right: 24px;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    gap: 0;
+    background: var(--surface);
+    backdrop-filter: blur(16px);
+    border: 1px solid var(--border);
+    border-radius: 24px;
+    padding: 5px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: var(--shadow-md);
+}
+
+.toggle:hover {
+    box-shadow: var(--shadow-lg);
+    transform: translateY(-1px);
+}
+
+.option {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    transition: all 0.35s var(--transition);
+    color: var(--text-muted);
+}
+
+.option svg {
+    width: 16px;
+    height: 16px;
+}
+
+.active {
+    background: var(--text-primary);
+    color: var(--bg-primary);
+    box-shadow: var(--shadow-sm);
+}
+
+@media (max-width: 480px) {
+    .toggle {
+        top: 16px;
+        right: 16px;
+    }
+}

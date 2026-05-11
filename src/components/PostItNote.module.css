@@ -1,0 +1,346 @@
+.wrapper {
+  position: relative;
+  width: 100%;
+  max-width: 480px;
+  margin: 0 auto;
+  perspective: 1000px;
+}
+
+/* Realistic tape strip */
+.tape {
+  position: absolute;
+  top: -16px;
+  left: 50%;
+  transform: translateX(-50%) rotate(-1deg);
+  width: 100px;
+  height: 30px;
+  background: linear-gradient(135deg,
+      rgba(255, 255, 255, 0.5) 0%,
+      rgba(255, 255, 255, 0.25) 50%,
+      rgba(255, 255, 255, 0.4) 100%);
+  border-radius: 2px;
+  z-index: 2;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+  backdrop-filter: blur(4px);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+[data-theme="dark"] .tape {
+  background: linear-gradient(135deg,
+      rgba(255, 255, 255, 0.08) 0%,
+      rgba(255, 255, 255, 0.03) 50%,
+      rgba(255, 255, 255, 0.06) 100%);
+  border-color: rgba(255, 255, 255, 0.05);
+}
+
+.note {
+  position: relative;
+  padding: 48px 40px 40px;
+  border-radius: 3px;
+  min-height: 240px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  transition: transform 0.5s var(--transition, ease),
+    box-shadow 0.5s var(--transition, ease);
+  overflow: hidden;
+}
+
+/* Paper texture via noise + ruled lines */
+.note::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)' opacity='0.035'/%3E%3C/svg%3E");
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Bottom fold shadow for depth */
+.note::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 8px;
+  right: 8px;
+  height: 20px;
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.03), transparent);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.note:hover {
+  transform: rotate(0deg) scale(1.015) translateY(-4px);
+}
+
+/* Post-it color variants — warm, natural tones */
+.colorWarm {
+  background: linear-gradient(145deg, #fef9e7 0%, #fce6a4 50%, #f9d97c 100%);
+  box-shadow: var(--shadow-lg),
+    inset 0 0 60px rgba(255, 255, 255, 0.3),
+    4px 4px 0 rgba(0, 0, 0, 0.02);
+}
+
+.colorMint {
+  background: linear-gradient(145deg, #e8f5e9 0%, #b9e4c0 50%, #a5d6a7 100%);
+  box-shadow: var(--shadow-lg),
+    inset 0 0 60px rgba(255, 255, 255, 0.3),
+    4px 4px 0 rgba(0, 0, 0, 0.02);
+}
+
+.colorBlush {
+  background: linear-gradient(145deg, #fef0f0 0%, #f8c4c4 50%, #f1a7a7 100%);
+  box-shadow: var(--shadow-lg),
+    inset 0 0 60px rgba(255, 255, 255, 0.3),
+    4px 4px 0 rgba(0, 0, 0, 0.02);
+}
+
+.colorSky {
+  background: linear-gradient(145deg, #e8f4fd 0%, #b3d9f2 50%, #8ec8e8 100%);
+  box-shadow: var(--shadow-lg),
+    inset 0 0 60px rgba(255, 255, 255, 0.3),
+    4px 4px 0 rgba(0, 0, 0, 0.02);
+}
+
+.colorLavender {
+  background: linear-gradient(145deg, #f3e8f9 0%, #d4b5e8 50%, #c49ddb 100%);
+  box-shadow: var(--shadow-lg),
+    inset 0 0 60px rgba(255, 255, 255, 0.3),
+    4px 4px 0 rgba(0, 0, 0, 0.02);
+}
+
+/* Dark overrides — moody paper tones */
+[data-theme="dark"] .colorWarm {
+  background: linear-gradient(145deg, #2d2a1e 0%, #3a3425 50%, #443d2a 100%);
+  box-shadow: var(--shadow-lg), inset 0 0 60px rgba(255, 255, 255, 0.02);
+}
+
+[data-theme="dark"] .colorMint {
+  background: linear-gradient(145deg, #1e2d20 0%, #253a28 50%, #2a442e 100%);
+  box-shadow: var(--shadow-lg), inset 0 0 60px rgba(255, 255, 255, 0.02);
+}
+
+[data-theme="dark"] .colorBlush {
+  background: linear-gradient(145deg, #2d1e1e 0%, #3a2525 50%, #442a2a 100%);
+  box-shadow: var(--shadow-lg), inset 0 0 60px rgba(255, 255, 255, 0.02);
+}
+
+[data-theme="dark"] .colorSky {
+  background: linear-gradient(145deg, #1e252d 0%, #25303a 50%, #2a3544 100%);
+  box-shadow: var(--shadow-lg), inset 0 0 60px rgba(255, 255, 255, 0.02);
+}
+
+[data-theme="dark"] .colorLavender {
+  background: linear-gradient(145deg, #261e2d 0%, #30253a 50%, #372a44 100%);
+  box-shadow: var(--shadow-lg), inset 0 0 60px rgba(255, 255, 255, 0.02);
+}
+
+[data-theme="dark"] .note:hover {
+  box-shadow: var(--shadow-xl);
+}
+
+/* Natural rotations */
+.rotate1 {
+  transform: rotate(-2deg);
+}
+
+.rotate2 {
+  transform: rotate(1.5deg);
+}
+
+.rotate3 {
+  transform: rotate(-0.8deg);
+}
+
+.rotate4 {
+  transform: rotate(2deg);
+}
+
+.rotate5 {
+  transform: rotate(-1.2deg);
+}
+
+/* Quote typography */
+.quoteText {
+  position: relative;
+  z-index: 1;
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: 1.5rem;
+  line-height: 1.75;
+  color: #2c2219;
+  margin: 0 0 24px;
+  font-style: italic;
+  letter-spacing: -0.01em;
+  font-weight: 400;
+}
+
+[data-theme="dark"] .quoteText {
+  color: #e8e0d8;
+}
+
+.quoteText::before {
+  content: "\201C";
+  font-size: 4.5rem;
+  font-family: "Playfair Display", Georgia, serif;
+  color: rgba(0, 0, 0, 0.08);
+  position: absolute;
+  top: -24px;
+  left: -12px;
+  line-height: 1;
+  font-style: normal;
+}
+
+[data-theme="dark"] .quoteText::before {
+  color: rgba(255, 255, 255, 0.06);
+}
+
+.author {
+  position: relative;
+  z-index: 1;
+  font-family: "Inter", -apple-system, sans-serif;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: rgba(44, 34, 25, 0.5);
+  text-align: right;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+[data-theme="dark"] .author {
+  color: rgba(232, 224, 216, 0.4);
+}
+
+.author::before {
+  content: "— ";
+  letter-spacing: 0;
+}
+
+/* Decoration: small pin circle */
+.pin {
+  position: absolute;
+  top: 14px;
+  right: 20px;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 40% 40%, rgba(255, 255, 255, 0.8), rgba(0, 0, 0, 0.15));
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+  z-index: 2;
+}
+
+[data-theme="dark"] .pin {
+  background: radial-gradient(circle at 40% 40%, rgba(255, 255, 255, 0.2), rgba(0, 0, 0, 0.4));
+}
+
+/* ─── Entrance animation ─── */
+.fadeIn {
+  animation: noteFadeIn 0.7s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+
+@keyframes noteFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px) rotate(0deg) scale(0.95);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* ─── Loading skeleton ─── */
+.skeleton {
+  position: relative;
+  z-index: 1;
+}
+
+.skeletonLine {
+  height: 16px;
+  border-radius: 6px;
+  background: linear-gradient(90deg, rgba(0, 0, 0, 0.04) 25%, rgba(0, 0, 0, 0.07) 50%, rgba(0, 0, 0, 0.04) 75%);
+  background-size: 200% 100%;
+  margin-bottom: 14px;
+  animation: shimmer 1.8s ease-in-out infinite;
+}
+
+[data-theme="dark"] .skeletonLine {
+  background: linear-gradient(90deg, rgba(255, 255, 255, 0.03) 25%, rgba(255, 255, 255, 0.06) 50%, rgba(255, 255, 255, 0.03) 75%);
+  background-size: 200% 100%;
+}
+
+.skeletonLine:nth-child(1) {
+  width: 92%;
+}
+
+.skeletonLine:nth-child(2) {
+  width: 78%;
+  animation-delay: 0.1s;
+}
+
+.skeletonLine:nth-child(3) {
+  width: 65%;
+  animation-delay: 0.2s;
+}
+
+.skeletonAuthor {
+  height: 12px;
+  width: 30%;
+  border-radius: 4px;
+  background: linear-gradient(90deg, rgba(0, 0, 0, 0.03) 25%, rgba(0, 0, 0, 0.05) 50%, rgba(0, 0, 0, 0.03) 75%);
+  background-size: 200% 100%;
+  margin-left: auto;
+  margin-top: 24px;
+  animation: shimmer 1.8s ease-in-out infinite 0.3s;
+}
+
+[data-theme="dark"] .skeletonAuthor {
+  background: linear-gradient(90deg, rgba(255, 255, 255, 0.02) 25%, rgba(255, 255, 255, 0.04) 50%, rgba(255, 255, 255, 0.02) 75%);
+  background-size: 200% 100%;
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: 200% 0;
+  }
+
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+/* ─── Source badge ─── */
+.source {
+  position: absolute;
+  bottom: 12px;
+  left: 20px;
+  font-family: "Inter", -apple-system, sans-serif;
+  font-size: 0.6rem;
+  font-weight: 500;
+  color: rgba(0, 0, 0, 0.15);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  z-index: 1;
+}
+
+[data-theme="dark"] .source {
+  color: rgba(255, 255, 255, 0.08);
+}
+
+@media (max-width: 480px) {
+  .note {
+    padding: 40px 28px 32px;
+    min-height: 200px;
+  }
+
+  .quoteText {
+    font-size: 1.25rem;
+  }
+
+  .quoteText::before {
+    font-size: 3.5rem;
+    top: -18px;
+    left: -8px;
+  }
+}

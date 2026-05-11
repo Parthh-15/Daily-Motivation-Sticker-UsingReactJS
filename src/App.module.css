@@ -1,0 +1,255 @@
+/* ─── App layout ─── */
+.app {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    padding: 100px 24px 60px;
+}
+
+/* ─── Decorative background ─── */
+.bgArt {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    overflow: hidden;
+}
+
+/* Subtle grid */
+.bgArt::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image:
+        linear-gradient(rgba(0, 0, 0, 0.015) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0, 0, 0, 0.015) 1px, transparent 1px);
+    background-size: 40px 40px;
+}
+
+[data-theme="dark"] .bgArt::before {
+    background-image:
+        linear-gradient(rgba(255, 255, 255, 0.015) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.015) 1px, transparent 1px);
+}
+
+/* Warm ambient color blobs */
+.blob1,
+.blob2,
+.blob3 {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(80px);
+    opacity: 0.35;
+}
+
+.blob1 {
+    width: 500px;
+    height: 500px;
+    background: radial-gradient(circle, #f9d29d 0%, transparent 70%);
+    top: -150px;
+    right: -100px;
+    animation: blobFloat 20s ease-in-out infinite;
+}
+
+.blob2 {
+    width: 400px;
+    height: 400px;
+    background: radial-gradient(circle, #f2a8a8 0%, transparent 70%);
+    bottom: -100px;
+    left: -80px;
+    animation: blobFloat 25s ease-in-out infinite reverse;
+}
+
+.blob3 {
+    width: 350px;
+    height: 350px;
+    background: radial-gradient(circle, #a8c8f2 0%, transparent 70%);
+    top: 40%;
+    left: 50%;
+    transform: translateX(-50%);
+    animation: blobFloat 22s ease-in-out infinite 3s;
+}
+
+[data-theme="dark"] .blob1 {
+    background: radial-gradient(circle, #8b6914 0%, transparent 70%);
+    opacity: 0.15;
+}
+
+[data-theme="dark"] .blob2 {
+    background: radial-gradient(circle, #8b2020 0%, transparent 70%);
+    opacity: 0.12;
+}
+
+[data-theme="dark"] .blob3 {
+    background: radial-gradient(circle, #203d8b 0%, transparent 70%);
+    opacity: 0.1;
+}
+
+@keyframes blobFloat {
+
+    0%,
+    100% {
+        transform: translate(0, 0) scale(1);
+    }
+
+    33% {
+        transform: translate(30px, -25px) scale(1.05);
+    }
+
+    66% {
+        transform: translate(-20px, 15px) scale(0.95);
+    }
+}
+
+/* ─── Brand heading ─── */
+.brand {
+    margin-bottom: 56px;
+    text-align: center;
+}
+
+.brandIcon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 48px;
+    height: 48px;
+    border-radius: 14px;
+    background: var(--accent-soft);
+    margin-bottom: 20px;
+    font-size: 1.4rem;
+}
+
+.brandTitle {
+    font-family: "Inter", -apple-system, sans-serif;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin: 0;
+}
+
+.subtitle {
+    font-family: "Playfair Display", Georgia, serif;
+    font-size: 1rem;
+    color: var(--text-secondary);
+    margin: 8px 0 0;
+    font-style: italic;
+}
+
+/* ─── Content area ─── */
+.content {
+    width: 100%;
+    max-width: 500px;
+}
+
+.errorMsg {
+    text-align: center;
+    padding: 14px 20px;
+    margin-top: 20px;
+    font-family: "Inter", -apple-system, sans-serif;
+    font-size: 0.82rem;
+    font-weight: 500;
+    color: var(--accent);
+    background: var(--accent-soft);
+    border-radius: var(--radius-md);
+    border: 1px solid rgba(212, 99, 75, 0.15);
+}
+
+/* ─── Stats bar ─── */
+.stats {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 32px;
+    margin-top: 48px;
+    padding: 16px 24px;
+    border-radius: var(--radius-lg);
+    background: var(--surface);
+    backdrop-filter: blur(12px);
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow-sm);
+}
+
+.stat {
+    text-align: center;
+}
+
+.statValue {
+    font-family: "Playfair Display", Georgia, serif;
+    font-size: 1.3rem;
+    font-weight: 600;
+    color: var(--text-primary);
+    display: block;
+}
+
+.statLabel {
+    font-size: 0.68rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-top: 2px;
+}
+
+/* ─── Footer ─── */
+.footer {
+    margin-top: 56px;
+    text-align: center;
+    font-family: "Inter", -apple-system, sans-serif;
+    font-size: 0.72rem;
+    font-weight: 500;
+    color: var(--text-muted);
+    letter-spacing: 0.04em;
+}
+
+/* ─── Keyboard hint ─── */
+.hint {
+    margin-top: 20px;
+    text-align: center;
+    font-size: 0.7rem;
+    color: var(--text-muted);
+    opacity: 0.6;
+}
+
+.kbd {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 4px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    font-family: "Inter", monospace;
+    font-size: 0.65rem;
+    font-weight: 600;
+    margin: 0 2px;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+}
+
+@media (max-width: 480px) {
+    .app {
+        padding: 80px 16px 40px;
+    }
+
+    .brand {
+        margin-bottom: 36px;
+    }
+
+    .stats {
+        gap: 20px;
+        padding: 14px 20px;
+    }
+
+    .blob1,
+    .blob2,
+    .blob3 {
+        filter: blur(60px);
+        opacity: 0.2;
+    }
+
+    .hint {
+        display: none;
+    }
+}
